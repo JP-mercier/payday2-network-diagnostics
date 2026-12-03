@@ -1,0 +1,62 @@
+{
+	"name" : "Network Diagnostics",
+	"description" : "Logs the join handshake, disconnects and peer state to mods/Network Diagnostics/logs/. Observe-only: never sends or changes anything. Traces how clients connect to each other and why a join stalls. To send your logs: type !netlogs in chat (it is not sent to the lobby) or press the 'Send logs' key; a folder window opens with one file selected, drag it into Discord.",
+	"author" : "jpmercier",
+	"version" : "1.2",
+	"blt_version" : 2,
+	"color" : "0.3 0.6 0.9",
+	"hooks" : [
+		{
+			"hook_id" : "lib/network/base/networkmanager",
+			"script_path" : "lua/hooks.lua"
+		},
+		{
+			"hook_id" : "lib/network/base/networkpeer",
+			"script_path" : "lua/hooks.lua"
+		},
+		{
+			"hook_id" : "lib/network/base/basenetworksession",
+			"script_path" : "lua/hooks.lua"
+		},
+		{
+			"hook_id" : "lib/network/base/clientnetworksession",
+			"script_path" : "lua/hooks.lua"
+		},
+		{
+			"hook_id" : "lib/network/base/hostnetworksession",
+			"script_path" : "lua/hooks.lua"
+		},
+		{
+			"hook_id" : "lib/network/base/handlers/connectionnetworkhandler",
+			"script_path" : "lua/hooks.lua"
+		},
+		{
+			"hook_id" : "lib/network/matchmaking/networkmatchmakingsteam",
+			"script_path" : "lua/hooks.lua"
+		},
+		{
+			"hook_id" : "lib/managers/chatmanager",
+			"script_path" : "lua/send.lua"
+		}
+	],
+	"keybinds" : [
+		{
+			"keybind_id" : "netdiag_snapshot",
+			"name" : "Save network snapshot",
+			"description" : "Write the current session, peer and outfit-loading state to the diagnostics log.",
+			"script_path" : "lua/snapshot.lua",
+			"run_in_menu" : true,
+			"run_in_game" : true,
+			"localized" : false
+		},
+		{
+			"keybind_id" : "netdiag_send",
+			"name" : "Send logs (open folder)",
+			"description" : "Bundle your recent session logs into one file and open a folder window with it selected, ready to drag into Discord.",
+			"script_path" : "lua/send_key.lua",
+			"run_in_menu" : true,
+			"run_in_game" : true,
+			"localized" : false
+		}
+	]
+}
